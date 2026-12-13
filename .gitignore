@@ -1,2 +1,19 @@
+# Dependencias
+node_modules/
+
+# Variables de entorno y secretos (solo se versiona la plantilla)
 .env
-node_modules
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+npm-debug.log*
+*.log

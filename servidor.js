@@ -1,39 +1,137 @@
-require('dotenv').config();
+require('dotenv').config({ quiet: true });
 
+const path = require('node:path');
 const express = require('express');
+const helmet = require('helmet');
+const { rateLimit } = require('express-rate-limit');
 const { Resend } = require('resend');
+const { validarContacto, construirCorreo } = require('./lib/contacto');
+
+/* ========================================
+   Configuración (ver .env.example)
+   ======================================== */
+const PORT = Number(process.env.PORT) || 3000;
+const { RESEND_API_KEY, EMAIL_USER } = process.env;
+
+const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
+if (require.main === module && (!resend || !EMAIL_USER)) {
+    console.warn('⚠  Faltan RESEND_API_KEY o EMAIL_USER en .env: el formulario de contacto no enviará correos.');
+}
 
 const app = express();
-app.use(express.json());
-app.use(express.static('./Public'));
-app.use('/documentos', express.static('./documentos')); 
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Si el sitio corre detrás de un proxy (Render, Railway, Nginx...), define TRUST_PROXY=1
+// para que el límite de envíos use la IP real del visitante.
+if (process.env.TRUST_PROXY) {
+    app.set('trust proxy', Number(process.env.TRUST_PROXY) || 1);
+}
 
-app.post('/contacto', async function(req, res) {
-    const nombre  = req.body.nombre;
-    const email   = req.body.email;
-    const mensaje = req.body.mensaje;
+/* ========================================
+   Cabeceras de seguridad (Helmet + CSP)
+   ======================================== */
+app.use(helmet({
+    contentSecurityPolicy: {
+        directives: {
+            defaultSrc: ["'self'"],
+            scriptSrc: ["'self'"],
+            styleSrc: ["'self'", 'https://fonts.googleapis.com', 'https://cdnjs.cloudflare.com', 'https://cdn.jsdelivr.net'],
+            fontSrc: ["'self'", 'data:', 'https://fonts.gstatic.com', 'https://cdnjs.cloudflare.com', 'https://cdn.jsdelivr.net'],
+            imgSrc: ["'self'", 'data:'],
+            connectSrc: ["'self'"],
+            formAction: ["'self'"],
+            frameAncestors: ["'none'"],
+            objectSrc: ["'none'"],
+            baseUri: ["'self'"]
+        }
+    }
+}));
+
+/* ========================================
+   Archivos estáticos
+   ======================================== */
+app.use(express.static(path.join(__dirname, 'Public'), { dotfiles: 'ignore' }));
+
+// En /documentos solo se sirven PDFs (la hoja de vida).
+app.use('/documentos', (req, res, next) => {
+    if (!/^\/[\w.-]+\.pdf$/i.test(req.path)) return res.status(404).send('No encontrado');
+    next();
+}, express.static(path.join(__dirname, 'documentos'), { dotfiles: 'ignore', index: false }));
+
+/* ========================================
+   Formulario de contacto
+   ======================================== */
+const limiteContacto = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutos
+    limit: 5,                 // máximo 5 mensajes por IP en esa ventana
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    handler: (req, res) => res.status(429).json({
+        ok: false,
+        error: 'Has enviado demasiados mensajes. Intenta de nuevo en unos minutos.'
+    })
+});
+
+app.post('/contacto', limiteContacto, express.json({ limit: '10kb' }), async (req, res) => {
+    // Honeypot: campo oculto que solo rellenan los bots. Se responde "ok" sin enviar nada.
+    if (req.body && typeof req.body.sitio_web === 'string' && req.body.sitio_web !== '') {
+        return res.json({ ok: true });
+    }
+
+    const validacion = validarContacto(req.body);
+    if (!validacion.ok) {
+        return res.status(400).json({ ok: false, error: validacion.errores.join(' ') });
+    }
+
+    if (!resend || !EMAIL_USER) {
+        return res.status(503).json({ ok: false, error: 'El servicio de correo no está disponible en este momento.' });
+    }
+
+    const { asunto, html } = construirCorreo(validacion.datos);
 
     try {
-        await resend.emails.send({
-            from:    'Portafolio <onboarding@resend.dev>',
-            to:      process.env.EMAIL_USER,
-            subject: `📩 Nuevo mensaje de ${nombre} - Portafolio`,
-            html: `
-                <h2>Nuevo mensaje desde tu portafolio</h2>
-                <p><strong>Nombre:</strong> ${nombre}</p>
-                <p><strong>Email:</strong> ${email}</p>
-                <p><strong>Mensaje:</strong> ${mensaje}</p>
-            `
+        const { error } = await resend.emails.send({
+            from: 'Portafolio <onboarding@resend.dev>',
+            to: EMAIL_USER,
+            replyTo: validacion.datos.email,
+            subject: asunto,
+            html
         });
-        res.json({ ok: true });
+
+        if (error) {
+            console.error('Resend rechazó el envío:', error.name, error.message);
+            return res.status(502).json({ ok: false, error: 'No se pudo enviar el mensaje. Intenta más tarde.' });
+        }
+
+        return res.json({ ok: true });
     } catch (err) {
-        console.error('Error al enviar email:', err);
-        res.json({ ok: false });
+        console.error('Error al enviar email:', err.message);
+        return res.status(500).json({ ok: false, error: 'No se pudo enviar el mensaje. Intenta más tarde.' });
     }
 });
 
-app.listen(3000, function() {
-    console.log('Servidor corriendo en http://localhost:3000');
+/* ========================================
+   404 y manejo de errores
+   ======================================== */
+app.use((req, res) => res.status(404).send('No encontrado'));
+
+app.use((err, req, res, next) => {
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({ ok: false, error: 'El mensaje es demasiado grande.' });
+    }
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ ok: false, error: 'Solicitud inválida.' });
+    }
+    console.error('Error inesperado:', err.message);
+    res.status(500).json({ ok: false, error: 'Error interno del servidor.' });
 });
+
+/* ========================================
+   Arranque
+   ======================================== */
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor corriendo en http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;

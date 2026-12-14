@@ -7,7 +7,7 @@ Proyecto integrador del Tecnólogo en Análisis y Desarrollo de Software — SEN
 
 ## Tecnologías
 
-- **Frontend:** HTML5, CSS3 y JavaScript vanilla (módulos ES), sin frameworks.
+- **Frontend:** HTML5, CSS3 y JavaScript vanilla (módulos ES), sin frameworks. Sin recursos de terceros: íconos y fuente (Poppins) se sirven desde el propio sitio.
 - **Backend:** Node.js + Express.
 - **Correo:** [Resend](https://resend.com) para el formulario de contacto.
 - **Seguridad:** Helmet (CSP y cabeceras), express-rate-limit, validación y escape en servidor.
@@ -25,6 +25,7 @@ Proyecto integrador del Tecnólogo en Análisis y Desarrollo de Software — SEN
 └── Public/
     ├── index.html
     ├── css/style.css
+    ├── fonts/             # Poppins en woff2 (400–700, subconjunto latino) + licencia OFL
     ├── Img/               # Imágenes optimizadas (.webp) y sprite de íconos (iconos.svg)
     └── js/
         ├── data.js        # ← CONTENIDO: experiencia, habilidades, proyectos, CV

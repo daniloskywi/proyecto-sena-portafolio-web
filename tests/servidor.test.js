@@ -56,6 +56,24 @@ test('sirve el sprite de íconos y la CSP ya no permite CDNs de íconos', async 
     assert.ok(!csp.includes('cdn.jsdelivr.net'));
 });
 
+test('sirve la fuente propia con caché larga y la CSP no permite orígenes externos', async () => {
+    for (const peso of [400, 500, 600, 700]) {
+        const res = await fetch(`${base}/fonts/poppins-${peso}.woff2`);
+        assert.equal(res.status, 200, `poppins-${peso}`);
+        assert.equal(res.headers.get('content-type'), 'font/woff2');
+        assert.match(res.headers.get('cache-control'), /max-age=31536000/);
+        await res.arrayBuffer();
+    }
+    const csp = (await fetch(`${base}/`)).headers.get('content-security-policy');
+    assert.doesNotMatch(csp, /https?:\/\//, 'la CSP no debe nombrar dominios externos');
+});
+
+test('index.html no carga estilos, fuentes ni scripts de terceros', async () => {
+    const html = await (await fetch(`${base}/`)).text();
+    const externos = [...html.matchAll(/<(?:link|script)\b[^>]*(?:href|src)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(externos, []);
+});
+
 test('en /documentos solo se sirven PDFs', async () => {
     assert.equal((await fetch(`${base}/documentos/`)).status, 404);
     assert.equal((await fetch(`${base}/documentos/..%2Fservidor.js`)).status, 404);

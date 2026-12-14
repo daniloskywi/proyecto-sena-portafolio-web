@@ -25,7 +25,7 @@ Proyecto integrador del Tecnólogo en Análisis y Desarrollo de Software — SEN
 └── Public/
     ├── index.html
     ├── css/style.css
-    ├── Img/               # Imágenes optimizadas (.webp)
+    ├── Img/               # Imágenes optimizadas (.webp) y sprite de íconos (iconos.svg)
     └── js/
         ├── data.js        # ← CONTENIDO: experiencia, habilidades, proyectos, CV
         ├── render.js      # Genera las secciones a partir de data.js
@@ -84,6 +84,21 @@ Todo el contenido que cambia con el tiempo está en **`Public/js/data.js`**:
 - **Proyectos:** copia la plantilla comentada dentro de `proyectos`.
 
 Busca `TODO(Danilo)` en el código para ver los pendientes.
+
+### Íconos
+
+Los íconos están en un solo archivo propio, **`Public/Img/iconos.svg`** (sprite SVG): no se cargan
+fuentes de íconos desde CDNs. En `data.js` el campo `icono` es el id del ícono:
+
+- **Tecnologías (con su color de marca):** `html5` `css3` `javascript` `nodejs` `express` `java` `postgresql` `mysql` `sonarqube` `git` `azuredevops` `claude`
+- **Generales (toman el color del texto):** `github` `linkedin-in` `whatsapp` `display` `server` `shield-halved` `code-branch` `terminal` `plus` `vial-circle-check` `list-check` `language` `microchip` `book-open` `magnifying-glass` `robot` `briefcase` `graduation-cap` `location-dot` `envelope` `envelope-open` `mobile-screen` `paper-plane` `download` `arrow-up-right-from-square` `sun` `moon`
+
+**Agregar un ícono nuevo:** descarga el SVG (de [Font Awesome Free](https://fontawesome.com/search?ic=free)
+o [Devicon](https://devicon.dev)), copia su `<path>` dentro de un `<symbol id="mi-icono" viewBox="...">` nuevo
+en `iconos.svg` (con el mismo `viewBox` del original) y úsalo con `icono: 'mi-icono'`.
+`npm test` avisa si algún ícono usado no existe en el sprite.
+
+En HTML: `<svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#github"></use></svg>`
 
 ## Despliegue
 

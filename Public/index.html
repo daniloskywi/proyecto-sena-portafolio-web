@@ -21,10 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-          integrity="sha384-t1nt8BQoYMLFN5p42tRAtuAAFQaCQODekUVeKKZrEnEyp4H2R0RHFz0KWpmj7i8g" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.18.0/devicon.min.css"
-          integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <!-- Íconos: sprite propio en /Img/iconos.svg (sin CDNs de íconos) -->
     <link rel="stylesheet" href="css/style.css">
 
     <!-- Aplica el tema guardado antes de pintar (evita parpadeo). Debe ir sin defer/async. -->
@@ -56,8 +53,8 @@
         <div class="header-acciones">
             <!-- Botón de tema: el texto de aria-label lo actualiza js/ui.js -->
             <button class="btn-tema" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
-                <i class="fa-solid fa-sun icono-sol" aria-hidden="true"></i>
-                <i class="fa-solid fa-moon icono-luna" aria-hidden="true"></i>
+                <svg class="ico icono-sol" aria-hidden="true"><use href="/Img/iconos.svg#sun"></use></svg>
+                <svg class="ico icono-luna" aria-hidden="true"><use href="/Img/iconos.svg#moon"></use></svg>
             </button>
 
             <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
@@ -87,18 +84,18 @@
 
                 <div class="hero-botones">
                     <button id="btn-presentacion" class="btn btn-primario" type="button">
-                        <i class="fa-regular fa-envelope-open" aria-hidden="true"></i> Ver mi presentación
+                        <svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#envelope-open"></use></svg> Ver mi presentación
                     </button>
                     <!-- La ruta del CV se configura en js/data.js (propiedad "cv") -->
                     <a data-cv class="btn btn-secundario" download>
-                        <i class="fa-solid fa-download" aria-hidden="true"></i> Descargar CV
+                        <svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#download"></use></svg> Descargar CV
                     </a>
                 </div>
 
                 <ul class="redes-sociales" aria-label="Redes sociales">
-                    <li><a href="https://github.com/daniloskywi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
-                    <li><a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
-                    <li><a href="https://wa.link/d3wxdn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+                    <li><a href="https://github.com/daniloskywi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#github"></use></svg></a></li>
+                    <li><a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#linkedin-in"></use></svg></a></li>
+                    <li><a href="https://wa.link/d3wxdn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#whatsapp"></use></svg></a></li>
                 </ul>
             </div>
 
@@ -132,9 +129,9 @@
                 </div>
 
                 <div class="carta-pie">
-                    <a href="https://wa.me/573046622317" target="_blank" rel="noopener noreferrer" class="chip-btn chip-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-                    <a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" class="chip-btn chip-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
-                    <a data-cv download class="chip-btn chip-cv"><i class="fa-solid fa-download" aria-hidden="true"></i> Descargar CV</a>
+                    <a href="https://wa.me/573046622317" target="_blank" rel="noopener noreferrer" class="chip-btn chip-wa"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#whatsapp"></use></svg> WhatsApp</a>
+                    <a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" class="chip-btn chip-li"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#linkedin-in"></use></svg> LinkedIn</a>
+                    <a data-cv download class="chip-btn chip-cv"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#download"></use></svg> Descargar CV</a>
                 </div>
             </div>
         </dialog>
@@ -149,10 +146,10 @@
                     <p>Me interesa entender por qué falla algo antes de cambiarlo, y entregar cambios pequeños, probados y trazables. Apoyo mi trabajo en herramientas modernas, incluida la IA, sin delegar el criterio técnico.</p>
 
                     <ul class="datos-rapidos">
-                        <li><i class="fa-solid fa-briefcase" aria-hidden="true"></i><span><strong>LinkTIC</strong> Etapa productiva</span></li>
-                        <li><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i><span><strong>Tecnólogo ADS</strong> En curso</span></li>
-                        <li><i class="fa-solid fa-language" aria-hidden="true"></i><span><strong>Inglés</strong> B1</span></li>
-                        <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><span><strong>Sibaté</strong> Cundinamarca</span></li>
+                        <li><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#briefcase"></use></svg><span><strong>LinkTIC</strong> Etapa productiva</span></li>
+                        <li><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#graduation-cap"></use></svg><span><strong>Tecnólogo ADS</strong> En curso</span></li>
+                        <li><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#language"></use></svg><span><strong>Inglés</strong> B1</span></li>
+                        <li><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#location-dot"></use></svg><span><strong>Sibaté</strong> Cundinamarca</span></li>
                     </ul>
                 </div>
 
@@ -175,11 +172,11 @@
 
                 <div class="trayectoria-grid">
                     <div>
-                        <h3 class="subtitulo"><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Experiencia</h3>
+                        <h3 class="subtitulo"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#briefcase"></use></svg> Experiencia</h3>
                         <div id="lista-experiencia" class="timeline"></div>
                     </div>
                     <div>
-                        <h3 class="subtitulo"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Formación</h3>
+                        <h3 class="subtitulo"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#graduation-cap"></use></svg> Formación</h3>
                         <div id="lista-formacion" class="formacion-lista"></div>
                     </div>
                 </div>
@@ -259,21 +256,21 @@
                         <h3>Información de contacto</h3>
 
                         <a class="cont-item" href="mailto:Danilohei@gmail.com">
-                            <span class="cont-icono"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+                            <span class="cont-icono"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#envelope"></use></svg></span>
                             <span><span class="cont-label">Email</span><span class="cont-valor">Danilohei@gmail.com</span></span>
                         </a>
                         <a class="cont-item" href="tel:+573046622317">
-                            <span class="cont-icono"><i class="fa-solid fa-mobile-screen" aria-hidden="true"></i></span>
+                            <span class="cont-icono"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#mobile-screen"></use></svg></span>
                             <span><span class="cont-label">Teléfono</span><span class="cont-valor">3046622317</span></span>
                         </a>
                         <div class="cont-item">
-                            <span class="cont-icono"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span>
+                            <span class="cont-icono"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#location-dot"></use></svg></span>
                             <span><span class="cont-label">Ubicación</span><span class="cont-valor">Sibaté, Cundinamarca</span></span>
                         </div>
 
                         <div class="cont-redes">
-                            <a href="https://wa.me/573046622317" target="_blank" rel="noopener noreferrer" class="chip-btn chip-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-                            <a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" class="chip-btn chip-li"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i> LinkedIn</a>
+                            <a href="https://wa.me/573046622317" target="_blank" rel="noopener noreferrer" class="chip-btn chip-wa"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#whatsapp"></use></svg> WhatsApp</a>
+                            <a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" class="chip-btn chip-li"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#linkedin-in"></use></svg> LinkedIn</a>
                         </div>
                     </div>
 
@@ -316,7 +313,7 @@
                         </div>
 
                         <button type="submit" class="btn btn-primario btn-bloque">
-                            <i class="fa-regular fa-paper-plane" aria-hidden="true"></i> Enviar mensaje
+                            <svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#paper-plane"></use></svg> Enviar mensaje
                         </button>
                         <p class="form-estado" role="status" aria-live="polite"></p>
                     </form>
@@ -336,9 +333,9 @@
                 </div>
             </div>
             <ul class="redes-sociales" aria-label="Redes sociales">
-                <li><a href="https://github.com/daniloskywi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a></li>
-                <li><a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a></li>
-                <li><a href="https://wa.link/d3wxdn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a></li>
+                <li><a href="https://github.com/daniloskywi" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#github"></use></svg></a></li>
+                <li><a href="https://www.linkedin.com/in/danilo-rodriguez-a19590254/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#linkedin-in"></use></svg></a></li>
+                <li><a href="https://wa.link/d3wxdn" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#whatsapp"></use></svg></a></li>
             </ul>
         </div>
         <p class="footer-copy">© <span id="anio-actual">2026</span> Danilo Rodríguez Díaz · Hecho con HTML, CSS y JavaScript</p>

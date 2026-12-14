@@ -16,7 +16,19 @@ function el(tag, attrs = {}, ...hijos) {
     return nodo;
 }
 
-const icono = (clases) => el('i', { class: clases, 'aria-hidden': 'true' });
+const SVG_NS = 'http://www.w3.org/2000/svg';
+const SPRITE = '/Img/iconos.svg';
+
+/** Ícono decorativo del sprite: <svg class="ico"><use href="/Img/iconos.svg#id"></use></svg> */
+function icono(id) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', `ico ico-${id}`);
+    svg.setAttribute('aria-hidden', 'true');
+    const use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', `${SPRITE}#${id}`);
+    svg.append(use);
+    return svg;
+}
 
 const etiquetas = (lista, clase = 'tag') =>
     el('ul', { class: 'tags', 'aria-label': 'Tecnologías' }, lista.map((t) => el('li', { class: clase }, t)));
@@ -82,11 +94,11 @@ function renderProyectos(contenedor, proyectos) {
         const enlaces = [];
         if (p.demo) {
             enlaces.push(el('a', { class: 'btn btn-primario btn-sm', href: p.demo, target: '_blank', rel: 'noopener noreferrer' },
-                icono('fa-solid fa-arrow-up-right-from-square'), ' Ver demo'));
+                icono('arrow-up-right-from-square'), ' Ver demo'));
         }
         if (p.codigo) {
             enlaces.push(el('a', { class: 'btn btn-secundario btn-sm', href: p.codigo, target: '_blank', rel: 'noopener noreferrer' },
-                icono('fa-brands fa-github'), ' Código'));
+                icono('github'), ' Código'));
         }
         return el('article', { class: 'proy-card reveal' },
             p.imagen ? el('div', { class: 'proy-img' },

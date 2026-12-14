@@ -40,6 +40,15 @@ test('sirve el script de tema inicial como JavaScript (permitido por la CSP)', a
     assert.ok(res.headers.get('content-security-policy').includes("script-src 'self'"));
 });
 
+test('sirve el sprite de íconos y la CSP ya no permite CDNs de íconos', async () => {
+    const res = await fetch(`${base}/Img/iconos.svg`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /image\/svg\+xml/);
+    const csp = res.headers.get('content-security-policy');
+    assert.ok(!csp.includes('cdnjs.cloudflare.com'));
+    assert.ok(!csp.includes('cdn.jsdelivr.net'));
+});
+
 test('en /documentos solo se sirven PDFs', async () => {
     assert.equal((await fetch(`${base}/documentos/`)).status, 404);
     assert.equal((await fetch(`${base}/documentos/..%2Fservidor.js`)).status, 404);

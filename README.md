@@ -1,5 +1,7 @@
 # Portafolio Web · Danilo Rodríguez Díaz
 
+**🌐 En línea:** https://proyecto-sena-portafolio-web.onrender.com
+
 [![CI](https://github.com/daniloskywi/proyecto-sena-portafolio-web/actions/workflows/ci.yml/badge.svg)](https://github.com/daniloskywi/proyecto-sena-portafolio-web/actions/workflows/ci.yml)
 
 Portafolio personal de **Danilo Rodríguez Díaz**, desarrollador fullstack (etapa productiva SENA en LinkTIC).
@@ -112,14 +114,14 @@ y despliegue automático **solo cuando el CI de GitHub pasa**.
 2. *New → Blueprint* → elige este repositorio → Render lee `render.yaml`.
 3. Te pedirá `RESEND_API_KEY` y `EMAIL_USER`: pega la clave **nueva** de Resend y el correo de tu cuenta de Resend
    (con el remitente de prueba `onboarding@resend.dev`, Resend solo entrega a ese correo).
-4. *Apply*. En unos minutos el sitio queda en `https://danilo-portafolio.onrender.com`
+4. *Apply*. En unos minutos el sitio queda en `https://proyecto-sena-portafolio-web.onrender.com`
    (si el nombre estaba ocupado, Render muestra la URL real en el panel).
 
 **Después:** cada merge a `main` se despliega solo, una vez que el CI queda en verde.
 
 > En el plan gratuito el servicio se duerme tras ~15 min sin visitas; la primera visita después tarda unos segundos en despertar.
 
-**Dominio propio (más adelante):** *Settings → Custom Domains* en Render, y luego actualiza `og:image` en `index.html` con la URL completa.
+**Dominio propio (más adelante):** *Settings → Custom Domains* en Render, y luego cambia la URL en `canonical`, `og:url` y `og:image` de `index.html`.
 
 ### Variables de entorno
 

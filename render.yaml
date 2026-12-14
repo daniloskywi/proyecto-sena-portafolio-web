@@ -3,7 +3,7 @@
 # Las claves NO van aquí: Render las pide al crear el servicio (sync: false).
 services:
   - type: web
-    name: danilo-portafolio        # define la URL: https://danilo-portafolio.onrender.com (si está libre)
+    name: proyecto-sena-portafolio-web  # URL: https://proyecto-sena-portafolio-web.onrender.com
     runtime: node
     plan: free
     region: virginia               # la región gratuita más cercana a Colombia

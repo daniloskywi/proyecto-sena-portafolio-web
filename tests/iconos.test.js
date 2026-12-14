@@ -38,3 +38,13 @@ test('no quedan clases de Font Awesome ni Devicon', () => {
         assert.doesNotMatch(leer(archivo), /\bfa-(solid|regular|brands)\b|devicon-/, archivo);
     }
 });
+
+test('la vista previa (og:image) es una URL absoluta a una imagen que existe', () => {
+    const html = leer('Public/index.html');
+    const og = html.match(/<meta property="og:image" content="([^"]+)"/)[1];
+    assert.match(og, /^https:\/\//, 'LinkedIn y WhatsApp necesitan la URL completa');
+    const ruta = new URL(og).pathname;
+    assert.ok(require('node:fs').existsSync(path.join(__dirname, '..', 'Public', ruta)), `no existe Public${ruta}`);
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    assert.equal(new URL(og).origin, new URL(canonical).origin, 'og:image y canonical deben usar el mismo dominio');
+});

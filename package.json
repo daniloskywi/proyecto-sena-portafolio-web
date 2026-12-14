@@ -25,7 +25,7 @@
   "homepage": "https://github.com/daniloskywi/proyecto-sena-portafolio-web#readme",
   "dependencies": {
     "dotenv": "^17.4.2",
-    "express": "^5.2.1",
+    "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
     "resend": "^6.12.4"

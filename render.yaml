@@ -1,0 +1,23 @@
+# Blueprint de Render (https://render.com/docs/blueprint-spec)
+# En Render: New → Blueprint → elige este repositorio. Crea el servicio con esta configuración.
+# Las claves NO van aquí: Render las pide al crear el servicio (sync: false).
+services:
+  - type: web
+    name: danilo-portafolio        # define la URL: https://danilo-portafolio.onrender.com (si está libre)
+    runtime: node
+    plan: free
+    region: virginia               # la región gratuita más cercana a Colombia
+    branch: main
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /salud
+    autoDeployTrigger: checksPass  # despliega solo cuando el CI de GitHub pasa en verde
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TRUST_PROXY           # Render está detrás de un proxy: el límite de envíos usa la IP real
+        value: "1"
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_USER
+        sync: false

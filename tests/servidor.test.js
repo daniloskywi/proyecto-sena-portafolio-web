@@ -40,6 +40,13 @@ test('sirve el script de tema inicial como JavaScript (permitido por la CSP)', a
     assert.ok(res.headers.get('content-security-policy').includes("script-src 'self'"));
 });
 
+test('/salud responde ok sin caché (health check del hosting)', async () => {
+    const res = await fetch(`${base}/salud`);
+    assert.equal(res.status, 200);
+    assert.deepEqual(await res.json(), { ok: true });
+    assert.equal(res.headers.get('cache-control'), 'no-store');
+});
+
 test('sirve el sprite de íconos y la CSP ya no permite CDNs de íconos', async () => {
     const res = await fetch(`${base}/Img/iconos.svg`);
     assert.equal(res.status, 200);

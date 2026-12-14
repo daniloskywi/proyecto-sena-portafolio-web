@@ -100,9 +100,29 @@ en `iconos.svg` (con el mismo `viewBox` del original) y úsalo con `icono: 'mi-i
 
 En HTML: `<svg class="ico" aria-hidden="true"><use href="/Img/iconos.svg#github"></use></svg>`
 
-## Despliegue
+## Despliegue (Render)
 
-Funciona en cualquier hosting de Node.js que ejecute `npm start`. Variables de entorno necesarias:
+El archivo **`render.yaml`** define el servicio completo: plan gratuito, Node 22, health check en `/salud`
+y despliegue automático **solo cuando el CI de GitHub pasa**.
+
+**Primera vez:**
+
+1. Entra a [render.com](https://render.com) con tu cuenta de GitHub.
+2. *New → Blueprint* → elige este repositorio → Render lee `render.yaml`.
+3. Te pedirá `RESEND_API_KEY` y `EMAIL_USER`: pega la clave **nueva** de Resend y el correo de tu cuenta de Resend
+   (con el remitente de prueba `onboarding@resend.dev`, Resend solo entrega a ese correo).
+4. *Apply*. En unos minutos el sitio queda en `https://danilo-portafolio.onrender.com`
+   (si el nombre estaba ocupado, Render muestra la URL real en el panel).
+
+**Después:** cada merge a `main` se despliega solo, una vez que el CI queda en verde.
+
+> En el plan gratuito el servicio se duerme tras ~15 min sin visitas; la primera visita después tarda unos segundos en despertar.
+
+**Dominio propio (más adelante):** *Settings → Custom Domains* en Render, y luego actualiza `og:image` en `index.html` con la URL completa.
+
+### Variables de entorno
+
+Funciona en cualquier hosting de Node.js que ejecute `npm start`:
 
 | Variable | Descripción |
 |---|---|

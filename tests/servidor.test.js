@@ -70,7 +70,10 @@ test('sirve la fuente propia con caché larga y la CSP no permite orígenes exte
 
 test('index.html no carga estilos, fuentes ni scripts de terceros', async () => {
     const html = await (await fetch(`${base}/`)).text();
-    const externos = [...html.matchAll(/<(?:link|script)\b[^>]*(?:href|src)="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+    // <link rel="canonical"> solo declara la URL oficial del sitio: no descarga nada, se excluye.
+    const etiquetas = [...html.matchAll(/<(?:link|script)\b[^>]*>/g)].map((m) => m[0])
+        .filter((t) => !/rel="canonical"/.test(t));
+    const externos = etiquetas.map((t) => t.match(/(?:href|src)="(https?:\/\/[^"]+)"/)?.[1]).filter(Boolean);
     assert.deepEqual(externos, []);
 });
 

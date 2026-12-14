@@ -34,9 +34,9 @@ app.use(helmet({
         directives: {
             defaultSrc: ["'self'"],
             scriptSrc: ["'self'"],
-            // Los íconos son un sprite propio (/Img/iconos.svg): solo queda Google Fonts como origen externo.
-            styleSrc: ["'self'", 'https://fonts.googleapis.com'],
-            fontSrc: ["'self'", 'https://fonts.gstatic.com'],
+            // Íconos (/Img/iconos.svg) y fuente (/fonts) son propios: el sitio no carga nada de terceros.
+            styleSrc: ["'self'"],
+            fontSrc: ["'self'"],
             imgSrc: ["'self'", 'data:'],
             connectSrc: ["'self'"],
             formAction: ["'self'"],
@@ -58,7 +58,13 @@ app.get('/salud', (req, res) => {
 /* ========================================
    Archivos estáticos
    ======================================== */
-app.use(express.static(path.join(__dirname, 'Public'), { dotfiles: 'ignore' }));
+app.use(express.static(path.join(__dirname, 'Public'), {
+    dotfiles: 'ignore',
+    // Las fuentes no cambian nunca: el navegador puede guardarlas un año.
+    setHeaders: (res, ruta) => {
+        if (ruta.endsWith('.woff2')) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    }
+}));
 
 // En /documentos solo se sirven PDFs (la hoja de vida).
 app.use('/documentos', (req, res, next) => {

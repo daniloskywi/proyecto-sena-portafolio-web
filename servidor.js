@@ -48,6 +48,14 @@ app.use(helmet({
 }));
 
 /* ========================================
+   Salud (la usa Render para saber si el despliegue quedó en pie)
+   ======================================== */
+app.get('/salud', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({ ok: true });
+});
+
+/* ========================================
    Archivos estáticos
    ======================================== */
 app.use(express.static(path.join(__dirname, 'Public'), { dotfiles: 'ignore' }));
@@ -130,8 +138,15 @@ app.use((err, req, res, next) => {
    Arranque
    ======================================== */
 if (require.main === module) {
-    app.listen(PORT, () => {
+    const server = app.listen(PORT, () => {
         console.log(`Servidor corriendo en http://localhost:${PORT}`);
+    });
+
+    // En cada despliegue el hosting envía SIGTERM: se terminan las peticiones en curso antes de salir.
+    process.on('SIGTERM', () => {
+        console.log('SIGTERM recibido: cerrando el servidor…');
+        server.close(() => process.exit(0));
+        setTimeout(() => process.exit(0), 10_000).unref();
     });
 }
 

@@ -1,5 +1,7 @@
 # Portafolio Web · Danilo Rodríguez Díaz
 
+[![CI](https://github.com/daniloskywi/proyecto-sena-portafolio-web/actions/workflows/ci.yml/badge.svg)](https://github.com/daniloskywi/proyecto-sena-portafolio-web/actions/workflows/ci.yml)
+
 Portafolio personal de **Danilo Rodríguez Díaz**, desarrollador fullstack (etapa productiva SENA en LinkTIC).
 Proyecto integrador del Tecnólogo en Análisis y Desarrollo de Software — SENA.
 
@@ -17,6 +19,8 @@ Proyecto integrador del Tecnólogo en Análisis y Desarrollo de Software — SEN
 ├── servidor.js            # Servidor Express (estáticos, /contacto, seguridad)
 ├── lib/contacto.js        # Validación y armado del correo (probado en tests/)
 ├── tests/                 # Pruebas unitarias y de integración
+├── .github/               # CI (GitHub Actions) y Dependabot
+├── sonar-project.properties
 ├── documentos/            # Hoja de vida en PDF
 └── Public/
     ├── index.html
@@ -45,8 +49,31 @@ Abre http://localhost:3000
 ## Pruebas
 
 ```bash
-npm test
+npm test                # pruebas unitarias y de integración
+npm run test:cobertura  # además genera lcov.info (cobertura del backend)
 ```
+
+Las pruebas de envío usan un cliente de Resend falso: nunca mandan correos reales ni necesitan claves.
+
+## Integración continua y calidad
+
+En cada PR y cada push a `main`, GitHub Actions (`.github/workflows/ci.yml`):
+
+1. Ejecuta las pruebas en Node 22 y 24.
+2. Revisa las dependencias con `npm audit`.
+3. Analiza el código en **SonarCloud** con la cobertura y **espera el Quality Gate**: si no lo pasa, el PR queda en rojo.
+
+Dependabot revisa cada semana si hay versiones nuevas de dependencias y acciones.
+
+**Configurar SonarCloud (una sola vez):**
+
+1. Entra a [sonarcloud.io](https://sonarcloud.io) con GitHub e importa este repositorio.
+2. En el proyecto: *Administration → Analysis Method* → desactiva **Automatic Analysis**.
+3. Crea un token (*My Account → Security*) y guárdalo en GitHub como secreto `SONAR_TOKEN`
+   (*Settings → Secrets and variables → Actions*).
+4. Si la clave del proyecto u organización es distinta, ajústala en `sonar-project.properties`.
+
+Sin el secreto, el CI sigue funcionando y solo omite el análisis.
 
 ## Actualizar contenido
 

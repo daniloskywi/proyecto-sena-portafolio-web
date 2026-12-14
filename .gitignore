@@ -17,3 +17,8 @@ Thumbs.db
 # Logs
 npm-debug.log*
 *.log
+
+# Reportes de cobertura (se generan en CI)
+lcov.info
+coverage/
+.scannerwork/

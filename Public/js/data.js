@@ -61,65 +61,66 @@ export const perfil = {
 
     /* -----------------------------------------------------------------
        HABILIDADES (por categoría)
-       icono: clase de Devicon (https://devicon.dev) o de Font Awesome (https://fontawesome.com/icons)
+       icono: id de un ícono de Public/Img/iconos.svg (lista en el README).
+       Si usas uno que no existe, las pruebas (npm test) avisan.
        ----------------------------------------------------------------- */
     habilidades: [
         {
             categoria: 'Frontend',
-            icono: 'fa-solid fa-display',
+            icono: 'display',
             items: [
-                { nombre: 'HTML5', icono: 'devicon-html5-plain colored' },
-                { nombre: 'CSS3', icono: 'devicon-css3-plain colored' },
-                { nombre: 'JavaScript', icono: 'devicon-javascript-plain colored' }
+                { nombre: 'HTML5', icono: 'html5' },
+                { nombre: 'CSS3', icono: 'css3' },
+                { nombre: 'JavaScript', icono: 'javascript' }
             ]
         },
         {
             categoria: 'Backend y datos',
-            icono: 'fa-solid fa-server',
+            icono: 'server',
             items: [
-                { nombre: 'Node.js', icono: 'devicon-nodejs-plain colored' },
-                { nombre: 'Express', icono: 'devicon-express-original' },
-                { nombre: 'Java', icono: 'devicon-java-plain colored' },
-                { nombre: 'PostgreSQL · pgAdmin', icono: 'devicon-postgresql-plain colored' },
-                { nombre: 'MySQL', icono: 'devicon-mysql-plain colored' }
+                { nombre: 'Node.js', icono: 'nodejs' },
+                { nombre: 'Express', icono: 'express' },
+                { nombre: 'Java', icono: 'java' },
+                { nombre: 'PostgreSQL · pgAdmin', icono: 'postgresql' },
+                { nombre: 'MySQL', icono: 'mysql' }
             ]
         },
         {
             categoria: 'Calidad y pruebas',
-            icono: 'fa-solid fa-shield-halved',
+            icono: 'shield-halved',
             items: [
-                { nombre: 'SonarQube', icono: 'devicon-sonarqube-original colored' },
-                { nombre: 'Pruebas unitarias', icono: 'fa-solid fa-vial-circle-check' },
-                { nombre: 'Pruebas funcionales', icono: 'fa-solid fa-list-check' }
+                { nombre: 'SonarQube', icono: 'sonarqube' },
+                { nombre: 'Pruebas unitarias', icono: 'vial-circle-check' },
+                { nombre: 'Pruebas funcionales', icono: 'list-check' }
             ],
             nota: 'Quality gates y reducción de deuda técnica en microservicios.'
         },
         {
             categoria: 'Flujo de trabajo',
-            icono: 'fa-solid fa-code-branch',
+            icono: 'code-branch',
             items: [
-                { nombre: 'Git', icono: 'devicon-git-plain colored' },
-                { nombre: 'GitHub', icono: 'devicon-github-original' },
-                { nombre: 'Ramas por ambiente', icono: 'fa-solid fa-code-branch' },
-                { nombre: 'Azure DevOps', icono: 'devicon-azuredevops-plain colored' }
+                { nombre: 'Git', icono: 'git' },
+                { nombre: 'GitHub', icono: 'github' },
+                { nombre: 'Ramas por ambiente', icono: 'code-branch' },
+                { nombre: 'Azure DevOps', icono: 'azuredevops' }
             ],
             nota: 'DEV → QA → UAT → Producción. Seguimiento de HU, bugs y avances.'
         },
         {
             categoria: 'IA aplicada al desarrollo',
-            icono: 'fa-solid fa-terminal',
+            icono: 'terminal',
             destacada: true,
             items: [
-                { nombre: 'Claude Code', icono: 'devicon-claude-plain colored' }
+                { nombre: 'Claude Code', icono: 'claude' }
             ],
             nota: 'Uso controlado en terminal para acelerar diagnóstico, refactorización y revisión de deuda técnica. Cada cambio pasa por mi criterio técnico, mis pruebas y revisión humana antes de entregarse.'
         },
         {
             categoria: 'Complementarias',
-            icono: 'fa-solid fa-plus',
+            icono: 'plus',
             items: [
-                { nombre: 'Inglés B1', icono: 'fa-solid fa-language' },
-                { nombre: 'Diagnóstico y mantenimiento de hardware', icono: 'fa-solid fa-microchip' }
+                { nombre: 'Inglés B1', icono: 'language' },
+                { nombre: 'Diagnóstico y mantenimiento de hardware', icono: 'microchip' }
             ]
         }
     ],
@@ -130,32 +131,32 @@ export const perfil = {
     proceso: [
         {
             titulo: 'Entender antes de tocar',
-            icono: 'fa-solid fa-book-open',
+            icono: 'book-open',
             texto: 'Leo la Historia de Usuario, sus criterios de aceptación y la documentación técnica antes de escribir una línea de código.'
         },
         {
             titulo: 'Diagnosticar la causa raíz',
-            icono: 'fa-solid fa-magnifying-glass',
+            icono: 'magnifying-glass',
             texto: 'Reproduzco el problema y lo rastreo en el código y en los datos para corregir el origen, no el síntoma.'
         },
         {
             titulo: 'Corregir con calidad',
-            icono: 'fa-solid fa-shield-halved',
+            icono: 'shield-halved',
             texto: 'Cambios pequeños y legibles que cumplen los quality gates de SonarQube y no suman deuda técnica.'
         },
         {
             titulo: 'Validar antes de entregar',
-            icono: 'fa-solid fa-vial-circle-check',
+            icono: 'vial-circle-check',
             texto: 'Pruebas unitarias y funcionales propias antes de pasar a QA, para que lo que entrego llegue listo.'
         },
         {
             titulo: 'Entregar de forma trazable',
-            icono: 'fa-solid fa-code-branch',
+            icono: 'code-branch',
             texto: 'Promoción por ambientes (DEV → QA → UAT → Producción) y avance visible en Azure DevOps.'
         },
         {
             titulo: 'IA con criterio',
-            icono: 'fa-solid fa-robot',
+            icono: 'robot',
             texto: 'Uso Claude Code para acelerar diagnóstico y refactorización; las decisiones, la revisión y la responsabilidad del código son mías.'
         }
     ],

@@ -4,6 +4,53 @@
 const reduceMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ----------------------------------------
+   Tema claro / oscuro
+   El tema inicial ya lo aplicó js/tema-inicial.js (en el <head>).
+   Aquí se maneja el botón, se guarda la elección y se siguen
+   los cambios del sistema mientras el visitante no haya elegido.
+   ---------------------------------------- */
+const COLOR_BARRA = { oscuro: '#0d1117', claro: '#f6f8fa' };
+
+function guardarTema(tema) {
+    try { localStorage.setItem('tema', tema); } catch { /* almacenamiento bloqueado */ }
+}
+
+function temaGuardado() {
+    try { return localStorage.getItem('tema'); } catch { return null; }
+}
+
+function aplicarTema(tema, animar) {
+    const raiz = document.documentElement;
+    if (animar && !reduceMovimiento) {
+        raiz.classList.add('cambiando-tema');
+        setTimeout(() => raiz.classList.remove('cambiando-tema'), 400);
+    }
+    raiz.setAttribute('data-tema', tema);
+
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', COLOR_BARRA[tema]);
+
+    const boton = document.querySelector('.btn-tema');
+    if (boton) boton.setAttribute('aria-label', tema === 'oscuro' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+}
+
+export function iniciarTema() {
+    const boton = document.querySelector('.btn-tema');
+    aplicarTema(document.documentElement.getAttribute('data-tema') || 'oscuro', false);
+
+    boton?.addEventListener('click', () => {
+        const nuevo = document.documentElement.getAttribute('data-tema') === 'claro' ? 'oscuro' : 'claro';
+        aplicarTema(nuevo, true);
+        guardarTema(nuevo);
+    });
+
+    // Si el visitante no ha elegido manualmente, seguir el tema de su sistema en vivo
+    window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', (e) => {
+        if (!temaGuardado()) aplicarTema(e.matches ? 'claro' : 'oscuro', true);
+    });
+}
+
+/* ----------------------------------------
    Header: se oculta al bajar, aparece al subir
    ---------------------------------------- */
 export function iniciarHeader() {

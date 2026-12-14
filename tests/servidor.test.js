@@ -33,6 +33,13 @@ test('sirve la página con cabeceras de seguridad', async () => {
     assert.equal(res.headers.get('x-powered-by'), null);
 });
 
+test('sirve el script de tema inicial como JavaScript (permitido por la CSP)', async () => {
+    const res = await fetch(`${base}/js/tema-inicial.js`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /javascript/);
+    assert.ok(res.headers.get('content-security-policy').includes("script-src 'self'"));
+});
+
 test('en /documentos solo se sirven PDFs', async () => {
     assert.equal((await fetch(`${base}/documentos/`)).status, 404);
     assert.equal((await fetch(`${base}/documentos/..%2Fservidor.js`)).status, 404);

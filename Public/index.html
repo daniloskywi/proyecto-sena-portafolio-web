@@ -27,6 +27,8 @@
           integrity="sha384-IFjxIKlvgyAc/5tXXd/XhJ3PLi4dLuAR1AfVgwcTAQzexIouhxg2ebx3Nh1Zi/59" crossorigin="anonymous" referrerpolicy="no-referrer">
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- Aplica el tema guardado antes de pintar (evita parpadeo). Debe ir sin defer/async. -->
+    <script src="js/tema-inicial.js"></script>
     <script type="module" src="js/main.js"></script>
 </head>
 <body>
@@ -39,10 +41,6 @@
             <span class="brand-nombre">Danilo<span class="brand-punto">.</span></span>
         </a>
 
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
-            <span></span><span></span><span></span>
-        </button>
-
         <nav id="menu-principal" aria-label="Principal">
             <ul class="nav-links">
                 <li><a href="#inicio">Inicio</a></li>
@@ -54,6 +52,18 @@
                 <li><a href="#contacto" class="nav-cta">Contacto</a></li>
             </ul>
         </nav>
+
+        <div class="header-acciones">
+            <!-- Botón de tema: el texto de aria-label lo actualiza js/ui.js -->
+            <button class="btn-tema" type="button" aria-label="Cambiar a tema claro" title="Cambiar tema">
+                <i class="fa-solid fa-sun icono-sol" aria-hidden="true"></i>
+                <i class="fa-solid fa-moon icono-luna" aria-hidden="true"></i>
+            </button>
+
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </header>
 
     <main id="contenido">

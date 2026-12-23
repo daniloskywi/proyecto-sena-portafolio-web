@@ -30,8 +30,12 @@ function icono(id) {
     return svg;
 }
 
-const etiquetas = (lista, clase = 'tag') =>
-    el('ul', { class: 'tags', 'aria-label': 'Tecnologías' }, lista.map((t) => el('li', { class: clase }, t)));
+/** Etiquetas de tecnologías. Cada una puede ser un texto o { nombre, icono }. */
+const etiquetas = (lista) =>
+    el('ul', { class: 'tags', 'aria-label': 'Tecnologías' }, lista.map((t) =>
+        typeof t === 'string'
+            ? el('li', { class: 'tag' }, t)
+            : el('li', { class: 'tag' }, t.icono ? icono(t.icono) : null, t.nombre)));
 
 function renderExperiencia(contenedor, experiencia) {
     contenedor.replaceChildren(...experiencia.map((exp) => {

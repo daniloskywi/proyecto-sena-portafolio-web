@@ -37,7 +37,16 @@ export const perfil = {
                 'Valido cada funcionalidad con pruebas unitarias y funcionales contra los criterios de aceptación de la Historia de Usuario antes de entregarla al área de QA, para reducir el retrabajo.',
                 'Gestiono mi trabajo en Azure DevOps: reporte diario de avances, registro y seguimiento de bugs y revisión de Historias de Usuario en proyectos de gran escala.'
             ],
-            tecnologias: ['Git / GitHub', 'PostgreSQL', 'pgAdmin', 'SonarQube', 'Azure DevOps', 'Claude Code']
+            // Cada tecnología lleva su ícono (id de Public/Img/iconos.svg). Un texto suelto, ej. 'Scrum', se muestra sin ícono.
+            tecnologias: [
+                { nombre: 'Git', icono: 'git' },
+                { nombre: 'GitHub', icono: 'github' },
+                { nombre: 'PostgreSQL', icono: 'postgresql' },
+                { nombre: 'pgAdmin', icono: 'postgresql' },
+                { nombre: 'SonarQube', icono: 'sonarqube' },
+                { nombre: 'Azure DevOps', icono: 'azuredevops' },
+                { nombre: 'Claude Code', icono: 'claudecode' }
+            ]
         }
     ],
 
@@ -111,7 +120,7 @@ export const perfil = {
             icono: 'terminal',
             destacada: true,
             items: [
-                { nombre: 'Claude Code', icono: 'claude' }
+                { nombre: 'Claude Code', icono: 'claudecode' }
             ],
             nota: 'Uso controlado en terminal para acelerar diagnóstico, refactorización y revisión de deuda técnica. Cada cambio pasa por mi criterio técnico, mis pruebas y revisión humana antes de entregarse.'
         },
@@ -173,7 +182,7 @@ export const perfil = {
            descripcion: 'Qué problema resuelve y qué decisiones técnicas tomaste (1-2 líneas).',
            imagen: './Img/mi-proyecto.webp',
            alt: 'Captura de la pantalla principal de Nombre del proyecto',
-           tecnologias: ['Node.js', 'PostgreSQL'],
+           tecnologias: [{ nombre: 'Node.js', icono: 'nodejs' }, { nombre: 'PostgreSQL', icono: 'postgresql' }],
            demo: 'https://mi-proyecto.com',
            codigo: 'https://github.com/daniloskywi/mi-proyecto'
        },
@@ -185,7 +194,13 @@ export const perfil = {
             // TODO(Danilo): cuando quieras, reemplaza esta imagen por una captura del diseño nuevo.
             imagen: './Img/proyecto-portafolio.webp',
             alt: 'Captura de la página de inicio del portafolio',
-            tecnologias: ['HTML', 'CSS', 'JavaScript', 'Node.js', 'Express'],
+            tecnologias: [
+                { nombre: 'HTML', icono: 'html5' },
+                { nombre: 'CSS', icono: 'css3' },
+                { nombre: 'JavaScript', icono: 'javascript' },
+                { nombre: 'Node.js', icono: 'nodejs' },
+                { nombre: 'Express', icono: 'express' }
+            ],
             demo: '',
             codigo: 'https://github.com/daniloskywi/proyecto-sena-portafolio-web'
         }

@@ -246,6 +246,7 @@ strong { color: var(--texto); font-weight: 600; }
 
 .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tag {
+    display: inline-flex; align-items: center; gap: 0.35rem;
     font-size: 0.72rem; font-weight: 500;
     color: var(--primario);
     background: var(--primario-10);
@@ -540,6 +541,8 @@ strong { color: var(--texto); font-weight: 600; }
 }
 .skill-lista .ico { font-size: 1.05rem; color: var(--texto-suave); }
 .skill-lista .ico-express, .skill-lista .ico-github { color: var(--texto); }
+.tag .ico { font-size: 0.95rem; }
+.tag .ico-express, .tag .ico-github { color: var(--texto); }
 .skill-nota { color: var(--texto-suave); font-size: 0.82rem; border-top: 1px dashed var(--border); padding-top: 0.85rem; margin-top: auto; }
 
 /* ===================== 8. Cómo trabajo ===================== */

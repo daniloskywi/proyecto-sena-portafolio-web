@@ -93,7 +93,7 @@ Busca `TODO(Danilo)` en el código para ver los pendientes.
 Los íconos están en un solo archivo propio, **`Public/Img/iconos.svg`** (sprite SVG): no se cargan
 fuentes de íconos desde CDNs. En `data.js` el campo `icono` es el id del ícono:
 
-- **Tecnologías (con su color de marca):** `html5` `css3` `javascript` `nodejs` `express` `java` `postgresql` `mysql` `sonarqube` `git` `azuredevops` `claude`
+- **Tecnologías (con su color de marca):** `html5` `css3` `javascript` `nodejs` `express` `java` `postgresql` `mysql` `sonarqube` `git` `azuredevops` `claudecode`
 - **Generales (toman el color del texto):** `github` `linkedin-in` `whatsapp` `display` `server` `shield-halved` `code-branch` `terminal` `plus` `vial-circle-check` `list-check` `language` `microchip` `book-open` `magnifying-glass` `robot` `briefcase` `graduation-cap` `location-dot` `envelope` `envelope-open` `mobile-screen` `paper-plane` `download` `arrow-up-right-from-square` `sun` `moon`
 
 **Agregar un ícono nuevo:** descarga el SVG (de [Font Awesome Free](https://fontawesome.com/search?ic=free)
